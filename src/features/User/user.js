@@ -27,9 +27,8 @@ const User = () => {
     const [zip, setZip] = useState(user.zip_code);
     const [password, setPassword] = useState('');
     const [passMatch, setPassMatch] = useState('');
-    const passwordMatch = user.password === password;
+    const passwordMatch = user.password === passMatch;
     const userId = useSelector(selectUserId);
-    const passwordMatch = password === passMatch;
     const userLoading = useSelector(selectUserLoading);
     const loadUserError = useSelector(selectUserLoadingError);
     const registerUserSuccess = useSelector(selectRegisterUserSuccess);
