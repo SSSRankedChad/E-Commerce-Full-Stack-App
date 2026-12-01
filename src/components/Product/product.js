@@ -69,21 +69,17 @@ const Product = ({product, page }) => {
 	        <img src={product.url} />
 	       </div>
 	       <div className="Product__cart__name__container">
-	         <p className="Product__cart__label">Name: </p>
 		     <Link to={`products/${product.id}`}>
 		      <h2 className="product__cart__name" id={product.id}>{product.name}</h2>
 	       </Link>
 	       </div>
 	       <div className="Product__cart__price">
-		    <p className="Product__price__label"> Price: </p>
 		    <p className="Product__price__value">{product.price} </p>
 	       </div>
 	       <div className="Product__category__container">
-	 	    <p className="Product__category__label"> Category: </p>
 		    <p className="Product__category__value"> {product.category} </p>
 	       </div>
 	       <div className="Product__quantity__container">
-		    <p className="Product__cart__label"> Quantity: </p>
 	        <IconButton onClick={handleAddClick}><AddCircle /></IconButton>
 		     <input className="Product__cart__quantity" type="number" id="quantity" min="0" max="100" value={cartQuantity} readOnly/>
 	        <IconButton onClick={handleRemoveCart}><RemoveCircle /></IconButton>

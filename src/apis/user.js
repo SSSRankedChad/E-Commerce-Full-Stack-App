@@ -11,7 +11,7 @@ export const getUser = async(userId) => {
 
 export const userUpdate = async(userId, data) => {
   try {
-    return await API.put(`/api/users/${userId}`, data);
+    return await API.put(`/api/users/${userId}`, { data });
   } catch(err) {
     throw err;
   }

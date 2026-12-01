@@ -26,7 +26,8 @@ const User = () => {
     const [state, setState] = useState(user.state);
     const [zip, setZip] = useState(user.zip_code);
     const [password, setPassword] = useState('');
-    const passMatch = user.password === password;
+    const [passMatch, setPassMatch] = useState('');
+    const passwordMatch = user.password === password;
     const userId = useSelector(selectUserId);
     const passwordMatch = password === passMatch;
     const userLoading = useSelector(selectUserLoading);
@@ -99,7 +100,7 @@ const User = () => {
 
     const handleClick = (e) => {
         e.preventDefault();
-        dispatch(updateUser({userId, userProfile}));
+        dispatch(updateUser(userId, {userProfile}));
      };
 
     useEffect(() => {
@@ -145,7 +146,7 @@ const User = () => {
          <h3 className> Change Password </h3>
          {changePasswordSuccess && <Alert severity="error" msg={changePasswordError} onClose={(() => dispatch(clearUserStatusUpdates()))}/>}
          <TextInput name="password_match" value={passMatch} type="password" onChange={handleChange} placeholder="Enter your password"/>
-         {passMatch && <TextInput name="password" value={password} type="password" onChange={handleChange} placeholder="Enter new password"/>}
+         {passwordMatch && <TextInput name="password" value={password} type="password" onChange={handleChange} placeholder="Enter new password"/>}
         </section>
          <Button id="updateuser-button" name="Update User" onClick={handleClick}> Update Account </Button>
          <Link to='/orders'><p className="order__link"> View order history</p></Link>
