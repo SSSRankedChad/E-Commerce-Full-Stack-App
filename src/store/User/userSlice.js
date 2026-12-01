@@ -21,7 +21,7 @@ export const registerUser = createAsyncThunk('/auth/registerUser', async(data, {
   }
 });
 
-export const updateUser = createAsyncThunk('/user/updateUser', async((userId, { data }), { rejectWithValue }) => {
+export const updateUser = createAsyncThunk('/user/updateUser', async(userId, { data }, { rejectWithValue }) => {
   try {
     const response = await userUpdate(userId, data);
     return response.data;
