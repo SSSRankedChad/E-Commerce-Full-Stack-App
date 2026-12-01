@@ -99,7 +99,7 @@ const User = () => {
 
     const handleClick = (e) => {
         e.preventDefault();
-        dispatch(updateUser(userId, {userProfile}));
+        dispatch(updateUser({userId, userProfile}));
      };
 
     useEffect(() => {
