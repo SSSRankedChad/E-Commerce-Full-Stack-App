@@ -121,8 +121,9 @@ const User = () => {
     };
 
     return (
-      <section className="user__container">
+     <section className="user__container">
        <Navbar />
+      <section className="user__info__container">
        {loginSuccess && <Alert severity="error" msg={loadUserError} onClose={(() => dispatch(clearUserStatusUpdates()))}/>}
        {updateUserSuccess && <Alert severity="error" msg={updateUserError} onClose={(() => dispatch(clearUserStatusUpdates()))}/>}
         <h3 className="profile_title">{`Welcome, ${user.username}!`}</h3>
@@ -150,6 +151,7 @@ const User = () => {
          <Button id="updateuser-button" name="Update User" onClick={handleClick}> Update Account </Button>
          <Link to='/orders'><p className="order__link"> View order history</p></Link>
          <Link to='/home'><p className="home__link">Home</p></Link>
+       </section> 
      </section>
     );
 }
