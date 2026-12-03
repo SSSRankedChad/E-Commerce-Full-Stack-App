@@ -10,6 +10,7 @@ import { loadUserById, updateUser, selectUser, selectUserId, selectUserLoading, 
         selectUpdatingUser, selectUpdateUserSuccess, selectUpdateUserError,  selectChangePasswordSuccess, selectChangePasswordError,
         selectLoginSuccess, selectSessionSuccess, clearUserStatusUpdates } from '../../store/User/userSlice.js';
 import { useSelector, useDispatch } from 'react-redux';
+import "./user.css"; 
 
 const User = () => {
     const user = useSelector(selectUser);
