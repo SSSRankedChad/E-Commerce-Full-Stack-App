@@ -8,9 +8,6 @@ module.exports = class authService {
     try {
        const { email } = data;
        const user = await userModelInstance.createUser(data);
-       if(user) {
-         throw createError(401, 'User already exists!');
-      }
        return user;
      } catch(err) {
 	    throw err;

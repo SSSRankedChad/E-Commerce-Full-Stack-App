@@ -1,5 +1,12 @@
-.user__info__container {
+.user__info__container {_
   padding-top: 240px;
   display: grid;
   align-content: center;
+}
+
+
+.Info__loading__container {
+  padding-top: 400px;
+  padding-left: 790px;
+  width: 75%;
 }

@@ -114,7 +114,7 @@ const User = () => {
 
     if(userLoading || updatingUser) {
       return (
-       <div className="Info__loading_container">
+       <div className="Info__loading__container">
         <Loader /> 
        </div> 
       );
@@ -128,9 +128,9 @@ const User = () => {
        {updateUserSuccess && <Alert severity="error" msg={updateUserError} onClose={(() => dispatch(clearUserStatusUpdates()))}/>}
         <h3 className="profile_title">{`Welcome, ${user.username}!`}</h3>
          <AvatarCircle />
-         <TextInput name="username" value={username} onChange={handleChange}/>
-         <TextInput name="firstname" placeholder="Last Name" value={firstName} onChange={handleChange}/>
-         <TextInput name="lastname" placeholder="First Name" value={lastName} onChange={handleChange}/>
+         <TextInput name="username" value={username} onChange={handleChange} placeholder="Username"/>
+         <TextInput name="firstname" placeholder="Last Name" value={firstName} placeholder="Last Name" onChange={handleChange}/>
+         <TextInput name="lastname" placeholder="First Name" value={lastName} placholder="First Name" onChange={handleChange}/>
          <input type="tel" id="phone" name="phone_num" value={phone} pattern="[0-9]{3}-[0-9]{2}-[0-9]{3}" placeholder="Enter your phone number" onChange={handleChange} />
          <select name="gender" value={gender} onChange={handleChange}>
          {genderList.map((gender, i) => <option key={`${gender}___${i}`} value={gender}>{gender}</option>)}
