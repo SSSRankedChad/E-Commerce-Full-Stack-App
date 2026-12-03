@@ -122,8 +122,8 @@ const User = () => {
 
     return (
      <section className="user__container">
-       <Navbar />
-      <section className="user__info__container">
+      <Navbar />
+      <form className="user__info__form" onSubmit={handleClick}>
        {loginSuccess && <Alert severity="error" msg={loadUserError} onClose={(() => dispatch(clearUserStatusUpdates()))}/>}
        {updateUserSuccess && <Alert severity="error" msg={updateUserError} onClose={(() => dispatch(clearUserStatusUpdates()))}/>}
         <h3 className="profile_title">{`Welcome, ${user.username}!`}</h3>
@@ -142,7 +142,7 @@ const User = () => {
          </select>
          <TextInput name="zip" value={zip} onChange={handleChange}/>
 
-       <section className="change__password__container">
+        <section className="change__password__container">
          <h3 className> Change Password </h3>
          {changePasswordSuccess && <Alert severity="error" msg={changePasswordError} onClose={(() => dispatch(clearUserStatusUpdates()))}/>}
          <TextInput name="password_match" value={passMatch} type="password" onChange={handleChange} placeholder="Enter your password"/>
@@ -151,7 +151,7 @@ const User = () => {
          <Button id="updateuser-button" name="Update User" onClick={handleClick}> Update Account </Button>
          <Link to='/orders'><p className="order__link"> View order history</p></Link>
          <Link to='/home'><p className="home__link">Home</p></Link>
-       </section> 
+       </form>
      </section>
     );
 }
