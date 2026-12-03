@@ -1,7 +1,8 @@
 .user__info__container {_
-  padding-top: 240px;
+  padding-top: 700px;
+  margin-top: 200px;
   display: grid;
-  align-content: center;
+  justify-content: center;
 }
 
 
