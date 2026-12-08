@@ -54,8 +54,7 @@ const Products = ({product}) => {
          <ul className="Products__list">
          {loadProductError && <Alert severity="error" msg={loadProductError} onClose={() => dispatch(clearProdStatusUpdates())}/>}
          {products.map((product) => <li key={product.id}><Product product={product}/></li>)}
-         <Button> <Link to="/home"> Home </Link></Button>
-       </ul>
+        </ul>
       </div>
     </div>
   );
