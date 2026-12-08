@@ -73,7 +73,6 @@ module.exports = (app) => {
  router.post('/api/cart/mine/items', requireAuth, async(req, res, next) => {
 	try {
 	   const userId = req.user.id;
-     console.log(userId);
      const { quantity } = req.body;
 	   const response = await cartServiceInstance.addItem(userId, quantity);
 	   res.status(200).send(response);

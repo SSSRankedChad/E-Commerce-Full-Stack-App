@@ -6,7 +6,6 @@ const axios = require('axios');
 export const loadOrderById = createAsyncThunk('/orders/loadOrderById', async(orderId, { rejectWithValue }) => {
   try {
     const response = await findOrder(orderId);
-    console.log(response);
     return response.data;
   } catch(err) {
     return rejectWithValue(err.response.data);
@@ -18,7 +17,6 @@ export const loadOrderById = createAsyncThunk('/orders/loadOrderById', async(ord
 export const loadOrders = createAsyncThunk('/orders/loadOrders', async(param, { rejectWithValue }) => {
   try {
     const response = await getOrders();
-    console.log(response.data);
     return response.data;
    } catch(err) {
     return rejectWithValue(err.response.data);
