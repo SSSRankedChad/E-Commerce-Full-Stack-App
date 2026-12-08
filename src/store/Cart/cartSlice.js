@@ -11,6 +11,7 @@ export const addCartItem = createAsyncThunk('/cart/addCartItem', async({product,
       qty: quantity,
     }
     return { item };
+    console.log(item);
   } catch(err) {
     return rejectWithValue(err.response.data);
   }
