@@ -44,7 +44,7 @@ const Product = ({product, page }) => {
 
   useEffect(() => {
     if(quantity !== cartQuantity) {
-      dispatch(updateCart({cartItemId, quantity: cartQuantity}));
+      dispatch(updateCart({cartItemId: product.id, quantity: cartQuantity}));
       setQuantity(cartQuantity);
     }
   }, [dispatch, cartItemId, quantity, cartQuantity]);
