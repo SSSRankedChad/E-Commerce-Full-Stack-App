@@ -13,11 +13,8 @@ import RemoveCircle from '@mui/icons-material/RemoveCircle';
 
 const Product = ({product, page }) => {
   const cartItems = useSelector((state) => state.cart.cartItems);
-  console.log(cartItems);
   const cartItem = cartItems.find((item) => item.id === product.id);
-  console.log(cartItem);
   const cartItemId = cartItem?.cartItemId;
-  console.log(cartItemId);
   const [cartQuantity, setCartQuantity] = useState(0);
   const [quantity, setQuantity] = useState(0);
   const userId = useSelector(selectUserId);
