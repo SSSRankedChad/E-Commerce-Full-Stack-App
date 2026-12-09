@@ -49,7 +49,7 @@ module.exports = class cartService {
      
      let cart = await cartModelInstance.findOneById(userId);
      if(!cart) {
-       const cart = await cartModelInstance.create({userId: userId})
+       const cart = await cartModelInstance.create(userId)
      }
      
      const cartItem = await cartItemModelInstance.create({
