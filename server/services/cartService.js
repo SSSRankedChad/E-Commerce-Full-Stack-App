@@ -47,7 +47,10 @@ module.exports = class cartService {
 
     const { quantity, productId } = data;
      
-     const cart = await cartModelInstance.findOneById(userId);
+     let cart = await cartModelInstance.findOneById(userId);
+     if(!cart) {
+       const cart = await cartModelInstance.create({userId: userId})
+     }
      
      const cartItem = await cartItemModelInstance.create({
        qty: quantity,
