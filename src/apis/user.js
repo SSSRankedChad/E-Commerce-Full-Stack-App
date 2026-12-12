@@ -9,7 +9,7 @@ export const getUser = async(userId) => {
 }
 
 
-export const userUpdate = async({userId, data}) => {
+export const userUpdate = async(userId, data) => {
   try {
     return await API.put(`/api/users/${userId}`, data);
   } catch(err) {
