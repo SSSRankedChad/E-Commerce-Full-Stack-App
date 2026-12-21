@@ -28,7 +28,7 @@ export const findOrder = async(orderId) => {
 
 export const orderUpdate = async(orderId, order) => {
   try {
-    return await API.put(`/api/orders/${orderId}`, { order });
+    return await API.put(`/api/orders/${orderId}`, order);
   } catch(err) {
     throw err;
   }
