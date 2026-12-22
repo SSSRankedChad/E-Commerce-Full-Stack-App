@@ -3,3 +3,7 @@
   align-content: center;
   margin-bottom: 1rem;
 }
+
+.register__button {
+  padding_right: 400px;
+}
