@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@supabase/server": "^1.10.0",
     "@supabase/supabase-js": "^2.99.0",
     "body-parser": "^2.2.0",
     "cors": "^2.8.5",
@@ -16,5 +17,8 @@
     "stripe": "^18.5.0"
   },
   "type": "commonjs",
-  "main": "index.js"
+  "main": "index.js",
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
 }

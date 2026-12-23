@@ -8,7 +8,7 @@ const { SESSION_SECRET } = require('../config.js');
 
 module.exports = (app) => {
   app.use(cors({
-    origin:"https://e-commerce-full-stack-app.netlify.app" ,
+    origin:"https://e-commerce-full-stack-app.hm636848.workers.dev" ,
     credentials: true
   }));
   app.use(express.json());

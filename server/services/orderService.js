@@ -42,4 +42,16 @@ module.exports = class orderService {
    }
  }
 
+ async update(data) {
+  try {
+	const order = await orderModelInstance.updateOrder(data);
+	return order;
+	if(!order) {
+		throw createError('409', 'Order not found');
+	} 
+  } catch(err) {
+	throw err;
+  }
+ }
+
 }
