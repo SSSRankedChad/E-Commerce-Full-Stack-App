@@ -16,6 +16,7 @@ import "./user.css";
 
 const User = () => {
   const user = useSelector(selectUser);
+  const userId = user.id;
   const [username, setUsername] = useState(user.username);
   const [firstname, setFirstName] = useState(user.firstname);
   const [lastname, setLastName] = useState(user.lastname);
@@ -31,7 +32,6 @@ const User = () => {
   const [password, setPassword] = useState(user.password);
   const [passMatch, setPassMatch] = useState('');
   const passwordMatch = user.password === passMatch;
-  const userId = useSelector(selectUserId);
   const userLoading = useSelector(selectUserLoading);
   const loadUserError = useSelector(selectUserLoadingError);
   const updatingUser = useSelector(selectUpdatingUser);
@@ -129,7 +129,7 @@ const User = () => {
         {updateUserSuccess && <Alert severity="error" msg={updateUserError} onClose={(() => dispatch(clearUserStatusUpdates()))} />}
         <h3 className="profile_title">{`Welcome, ${user.username}!`}</h3>
         <AvatarCircle />
-        <TextInput name="username" value={username} onChange={handleChange} placeholder="Username" /><TextInput name="firstname" placeholder="Last Name" value={lastname} placeholder="Last Name" onChange={handleChange} />
+        <TextInput name="username" value={username} onChange={handleChange} placeholder="Username" /><TextInput name="firstname" placeholder="Last Name" value={lastname} onChange={handleChange} />
         <TextInput name="firstname" placeholder="First Name" value={firstname} placholder="First Name" onChange={handleChange} /> <input type="tel" id="phone_num" name="phone_num" value={phone_num} pattern="[0-9]{3}-[0-9]{2}-[0-9]{3}" placeholder="Enter your phone number" onChange={handleChange} />
         <TextInput name="street_address" placeholder="Street Address" value={street_address} onChange={handleChange} /> <TextInput name="city" placeholder="City" value={city} onChange={handleChange} />  <TextInput name="zip" value={zip} onChange={handleChange} />
         <select name="state" value={state} onChange={handleChange}>
