@@ -1,62 +1,62 @@
 const db = require('../../db');
-const pgp = require('pg-promise')({capSQL: true });
+const pgp = require('pg-promise')({ capSQL: true });
 
 
 module.exports = class userModel {
- 
+
   async createUser(data) {
-   try {
-     const statement = pgp.helpers.insert(data, null, 'users') + 'RETURNING *';
-     const results = await db.query(statement);
-     if(results.rows?.length) {
-       return results.rows[0];
-     }
-     return null;
-   } catch(err) {
-     throw new Error(err)
+    try {
+      const statement = pgp.helpers.insert(data, null, 'users') + 'RETURNING *';
+      const results = await db.query(statement);
+      if (results.rows?.length) {
+        return results.rows[0];
+      }
+      return null;
+    } catch (err) {
+      throw new Error(err)
     }
   }
 
   async findUserById(userId) {
-   try {
-     const statement = `SELECT * FROM users WHERE id = $1`;
-     const values = [userId];
-     const results = await db.query(statement, values);
-     if(results.rows?.length) {
-       return results.rows[0];
+    try {
+      const statement = `SELECT * FROM users WHERE id = $1`;
+      const values = [userId];
+      const results = await db.query(statement, values);
+      if (results.rows?.length) {
+        return results.rows[0];
+      }
+      return null;
+    } catch (err) {
+      throw new Error(err);
     }
-     return null;
-   } catch(err) {
-     throw new Error(err);
-   }
- }
+  }
 
   async updateUser(data) {
-   try {
-     const condition = 'WHERE id = $1' + 'RETURNING *';
-     const statement = pgp.helpers.update(data, null, 'users') + condition; 
-     const results = await db.query(statement);
-    
-     if(results.rows?.length) {
-	      return results.rows[0];
-     }
-     return null; 
-   } catch(err) {
-     throw new Error(err);
-   }
- }
- 
- async findUserByEmail(email) {
+    try {
+      const condition = ' WHERE id = $1 ' + ' RETURNING * ';
+      const statement = pgp.helpers.update(data, null, 'users') + condition;
+      const results = await db.query(statement);
+
+      if (results.rows?.length) {
+        return results.rows[0];
+      }
+      return null;
+    } catch (err) {
+      throw new Error(err);
+    }
+  }
+
+  async findUserByEmail(email) {
     try {
       const statement = `SELECT * FROM users WHERE email = $1`;
       const values = [email];
       const results = await db.query(statement, values);
-      if(results.rows?.length) {
+      if (results.rows?.length) {
         return results.rows[0];
       }
       return null;
-    } catch(err) {
-	throw new Error(err);
+    } catch (err) {
+      throw new Error(err);
     }
   }
 }
