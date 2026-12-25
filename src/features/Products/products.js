@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import Product from '../../components/Product/product.js';
@@ -10,7 +10,7 @@ import { Ring } from 'ldrs/react';
 import 'ldrs/react/Ring.css';
 
 
-const Products = ({product}) => {
+const Products = ({ product }) => {
   const [category, setCategory] = useState('');
   const [sort, setSort] = useState('');
   const arr = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -22,38 +22,38 @@ const Products = ({product}) => {
 
 
   useEffect(() => {
-    if(productLoadSuccess) {
+    if (productLoadSuccess) {
       dispatch(clearProdStatusUpdates());
     }
   }, [productLoadSuccess, dispatch]);
 
 
   useEffect(() => {
-      dispatch(loadProducts());
-   }, [dispatch]);
+    dispatch(loadProducts());
+  }, [dispatch]);
 
-  if(productLoading) {
+  if (productLoading) {
     return (
-     <div className="Product__loading__container">
-      <ul className="Product__list">
-       {arr.map((product => <li key="product"><Ring
-         size="30"
-         stroke="5"
-         bg-opacity="0"
-         speed="0.8"
-         color="black" />
-        </li>))}
-      </ul>
-     </div>
+      <div className="Product__loading__container">
+        <ul className="Product__list">
+          {arr.map((product => <li key="product"><Ring
+            size="30"
+            stroke="5"
+            bg-opacity="0"
+            speed="0.8"
+            color="black" />
+          </li>))}
+        </ul>
+      </div>
     );
   }
   return (
     <div className="Products">
-     <Navbar /> 
+      <Navbar />
       <div className="Products__container">
-         <ul className="Products__list">
-         {loadProductError && <Alert severity="error" msg={loadProductError} onClose={() => dispatch(clearProdStatusUpdates())}/>}
-         {products.map((product) => <li key={product.id}><Product product={product}/></li>)}
+        <ul className="Products__list">
+          {loadProductError && <Alert severity="error" msg={loadProductError} onClose={() => dispatch(clearProdStatusUpdates())} />}
+          {products.map((product) => <li key={product.id}><Product product={product} /></li>)}
         </ul>
       </div>
     </div>

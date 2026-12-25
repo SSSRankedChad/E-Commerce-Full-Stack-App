@@ -104,6 +104,7 @@ const User = () => {
   const handleClick = (e) => {
     e.preventDefault();
     dispatch(updateUser({ userId, userProfile }));
+    navigate("/login");
   };
 
   useEffect(() => {
@@ -119,6 +120,7 @@ const User = () => {
   if (userLoading || updatingUser) {
     return (
       <div className="Info__loading__container">
+        <h2> Updating user information, please wait.....</h2>
         <Loader />
       </div>
     );
