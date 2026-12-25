@@ -1,8 +1,10 @@
 .user__info__form {
-  padding-top: 150px;
-  margin-left: 50rem;
+  padding-top: 200px;
+  margin-left: 10rem;
   display: grid;
-  grid-template-columns: repeat(0, minmax(0, 1fr));
+  align-content: center;
+  justify-content: center;
+  grid-template-columns: repeat(2, minmax(100px, 1fr));
   gap: 1rem;
   width: 70%
 }
