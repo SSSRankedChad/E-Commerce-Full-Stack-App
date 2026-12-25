@@ -10,6 +10,6 @@
   width: 75%;
 }
 
-.MuiButtonBase-root, .login-button {
+.login__button {
   padding-right: 73%;
 }

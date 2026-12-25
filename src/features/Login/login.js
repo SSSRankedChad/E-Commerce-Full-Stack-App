@@ -16,7 +16,6 @@ const Login = () => {
   const logginIn = useSelector(selectLogginIn);
   const loginSuccess = useSelector(selectLoginSuccess);
   const loginError = useSelector(selectLoginError);
-  const sessionSuccess = useSelector(selectSessionSuccess);
   const dispatch = useDispatch();
   let navigate = useNavigate();
 
@@ -64,9 +63,10 @@ const Login = () => {
         <h3 className="login__form__title"> Login </h3>
         {loginError && <Alert msg={loginError} onClose={() => dispatch(clearUserStatusUpdates())} />}
         <Link to='/register'><p className="Login__registerLink"> New User? Please Register! </p></Link>
+        <AccountCircleIcon />
         <p> Enter Email: </p><TextInput name="email" value={email} onChange={handleChange} />
         <p> Enter Password: </p><TextInput name="password" type="password" value={password} onChange={handleChange} />
-        <Button type="submit" className="login-button" name="login-button" fullWidth> Login </Button>
+        <Button type="submit" className="login__button" name="login-button" fullWidth> Login </Button>
       </form>
     </div>
   );
