@@ -1,6 +1,20 @@
 .user__info__form {
   padding-top: 150px;
   margin-left: 50rem;
+  display: grid;
+  grid-template-columns: repeat(0, minmax(0, 1fr));
+  gap: 1rem;
+  width: 70%
+}
+
+.user__info__form, .MuiOutlinedInput-root {
+    border-radius: 0.5rem;
+    box-sizing: border-box;
+    padding: 0 0.5rem;
+}
+
+.state_selector, gender_selector, update_button {
+  grid-column: 1; 
 }
 
 

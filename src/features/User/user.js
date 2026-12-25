@@ -136,11 +136,11 @@ const User = () => {
         <p> First Name: </p><TextInput name="firstname" placeholder="First Name" value={firstname} placholder="First Name" onChange={handleChange} /> <p> Phone Number: </p> <TextInput type="tel" id="phone_num" name="phone_num" value={phone_num} pattern="[0-9]{3}-[0-9]{2}-[0-9]{3}" placeholder="Enter your phone number" onChange={handleChange} />
         <p> Street Address: </p><TextInput name="street_address" placeholder="Street Address" value={street_address} onChange={handleChange} /> <p> City: </p><TextInput name="city" placeholder="City" value={city} onChange={handleChange} /> <p> Zip Code: </p> <TextInput name="zip" value={zip} onChange={handleChange} />
         <p> Select your state: </p>
-        <select name="state" value={state} onChange={handleChange}>
+        <select name="state" className="state_selector" value={state} onChange={handleChange}>
           {states.map((state, i) => <option key={`${state}___${i}`} value={state}>{state}</option>)}
         </select>
         <p> Choose gender: </p>
-        <select name="gender" value={gender} onChange={handleChange}>
+        <select name="gender" className="gender_selector" value={gender} onChange={handleChange}>
           {genderList.map((gender, i) => <option key={`${gender}___${i}`} value={gender}>{gender}</option>)}
         </select>
 
@@ -150,7 +150,7 @@ const User = () => {
           <TextInput name="password_match" value={passMatch} type="password" onChange={handleChange} placeholder="Enter your password" />
           {passwordMatch && <TextInput name="password" value={password} type="password" onChange={handleChange} placeholder="Enter new password" />}
         </section>
-        <Button id="updateuser-button" name="Update User" onClick={handleClick}> Update Account </Button>
+        <Button id="updateuser-button" className="update_button" name="Update User" onClick={handleClick}> Update Account </Button>
       </form>
     </section>
   );

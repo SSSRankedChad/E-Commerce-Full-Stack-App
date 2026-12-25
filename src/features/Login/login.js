@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import "./login.css";
 import Loader from '../../components/Loader/loader.js';
 import Button from '@mui/material/Button';
@@ -21,8 +21,8 @@ const Login = () => {
   let navigate = useNavigate();
 
 
-  const handleChange = ({target}) => {
-    if(target.name === 'email') {
+  const handleChange = ({ target }) => {
+    if (target.name === 'email') {
       setEmail(target.value);
     }
     else if (target.name === 'password') {
@@ -31,18 +31,18 @@ const Login = () => {
   };
 
   const handleSubmit = (e) => {
-      e.preventDefault();
-      dispatch(login({email, password}));
+    e.preventDefault();
+    dispatch(login({ email, password }));
   }
 
 
-   useEffect(() => {
+  useEffect(() => {
     dispatch((clearUserStatusUpdates()))
   }, [dispatch]);
 
 
   useEffect(() => {
-    if(loginSuccess) {
+    if (loginSuccess) {
       setEmail('');
       setPassword('');
       navigate('/home');
@@ -50,23 +50,23 @@ const Login = () => {
     }
   }, [loginSuccess, navigate, dispatch]);
 
-   if(logginIn ) {
+  if (logginIn) {
     return (
       <div className="User__loading__container">
-        <Loader /> 
+        <Loader />
       </div>
     );
-   }
+  }
 
   return (
     <div className="login__container">
       <form className="login__form" onSubmit={handleSubmit}>
-       <h3 className="login__form__title"> Login </h3>
-       {loginError && <Alert msg={loginError} onClose={() => dispatch(clearUserStatusUpdates())}/>}
-       <Link to='/register'><p className="Login__registerLink"> New User? Please Register! </p></Link>
-       <p> Enter Email: </p><TextInput name="email" value={email} onChange={handleChange}/>
-       <p> Enter Password: </p><TextInput name="password" type="password" value={password} onChange={handleChange}/>
-       <Button type="submit" id="login-button" name="login-button" fullWidth> Login </Button>
+        <h3 className="login__form__title"> Login </h3>
+        {loginError && <Alert msg={loginError} onClose={() => dispatch(clearUserStatusUpdates())} />}
+        <Link to='/register'><p className="Login__registerLink"> New User? Please Register! </p></Link>
+        <p> Enter Email: </p><TextInput name="email" value={email} onChange={handleChange} />
+        <p> Enter Password: </p><TextInput name="password" type="password" value={password} onChange={handleChange} />
+        <Button type="submit" className="login-button" name="login-button" fullWidth> Login </Button>
       </form>
     </div>
   );
