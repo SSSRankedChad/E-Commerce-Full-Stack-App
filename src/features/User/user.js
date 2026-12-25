@@ -151,8 +151,6 @@ const User = () => {
           {passwordMatch && <TextInput name="password" value={password} type="password" onChange={handleChange} placeholder="Enter new password" />}
         </section>
         <Button id="updateuser-button" name="Update User" onClick={handleClick}> Update Account </Button>
-        <Link to='/orders'><p className="order__link"> View order history</p></Link>
-        <Link to='/home'><p className="home__link">Home</p></Link>
       </form>
     </section>
   );
