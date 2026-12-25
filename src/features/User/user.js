@@ -132,17 +132,17 @@ const User = () => {
         {updateUserSuccess && <Alert severity="error" msg={updateUserError} onClose={(() => dispatch(clearUserStatusUpdates()))} />}
         <h3 className="profile_title">{`Welcome, ${user.username}!`}</h3>
         <AvatarCircle />
-        <TextInput name="username" value={username} onChange={handleChange} placeholder="Username" /><TextInput name="firstname" placeholder="Last Name" value={lastname} onChange={handleChange} />
-        <TextInput name="firstname" placeholder="First Name" value={firstname} placholder="First Name" onChange={handleChange} /> <input type="tel" id="phone_num" name="phone_num" value={phone_num} pattern="[0-9]{3}-[0-9]{2}-[0-9]{3}" placeholder="Enter your phone number" onChange={handleChange} />
-        <TextInput name="street_address" placeholder="Street Address" value={street_address} onChange={handleChange} /> <TextInput name="city" placeholder="City" value={city} onChange={handleChange} />  <TextInput name="zip" value={zip} onChange={handleChange} />
+        <p> Username: </p><TextInput name="username" value={username} onChange={handleChange} placeholder="Username" /><p> Last Name: </p><TextInput name="firstname" placeholder="First Name" value={firstname} onChange={handleChange} />
+        <p> First Name: </p><TextInput name="firstname" placeholder="First Name" value={firstname} placholder="First Name" onChange={handleChange} /> <p> Phone Number: </p> <TextInput type="tel" id="phone_num" name="phone_num" value={phone_num} pattern="[0-9]{3}-[0-9]{2}-[0-9]{3}" placeholder="Enter your phone number" onChange={handleChange} />
+        <p> Street Address: </p><TextInput name="street_address" placeholder="Street Address" value={street_address} onChange={handleChange} /> <p> City: </p><TextInput name="city" placeholder="City" value={city} onChange={handleChange} /> <p> Zip Code: </p> <TextInput name="zip" value={zip} onChange={handleChange} />
+        <p> Select your state: </p>
         <select name="state" value={state} onChange={handleChange}>
           {states.map((state, i) => <option key={`${state}___${i}`} value={state}>{state}</option>)}
         </select>
+        <p> Choose gender: </p>
         <select name="gender" value={gender} onChange={handleChange}>
           {genderList.map((gender, i) => <option key={`${gender}___${i}`} value={gender}>{gender}</option>)}
         </select>
-
-
 
         <section className="change__password__container">
           <h3 className> Change Password </h3>
