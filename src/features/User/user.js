@@ -16,7 +16,7 @@ import "./user.css";
 
 const User = () => {
   const user = useSelector(selectUser);
-  const userId = user.id;
+  const userId = useSelector(selectUserId) || user.id;
   const [username, setUsername] = useState(user.username);
   const [firstname, setFirstName] = useState(user.firstname);
   const [lastname, setLastName] = useState(user.lastname);
@@ -60,6 +60,9 @@ const User = () => {
     if (target.name === "username") {
       setUsername(target.value);
     }
+    if (target.name === "email") {
+      setEmail(target.value);
+    }
     else if (target.name === "password") {
       setPassword(target.value);
     }
@@ -100,7 +103,7 @@ const User = () => {
 
   const handleClick = (e) => {
     e.preventDefault();
-    dispatch(updateUser(userId, userProfile));
+    dispatch(updateUser({ userId, userProfile }));
   };
 
   useEffect(() => {
