@@ -33,9 +33,9 @@ module.exports = class userModel {
 
   async updateUser(data) {
     try {
-      const { id, ...userInfo } = data;
+      const { id, ...userProfile } = data;
       const condition = pgp.as.format('WHERE id = $1 RETURNING *', [id]);
-      const statement = pgp.helpers.update(userInfo, null, 'users') + condition;
+      const statement = pgp.helpers.update(userProfile, null, 'users') + condition;
       const results = await db.query(statement);
 
       if (results.rows?.length) {

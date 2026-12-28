@@ -3,27 +3,27 @@ import { isLoggedIn, userLogin, register, userLogout } from '../../apis/auth.js'
 import { getUser, userUpdate } from '../../apis/user.js';
 
 
-export const loadUserById = createAsyncThunk('/user/loadUserById', async(userId, { rejectWithValue }) => {
+export const loadUserById = createAsyncThunk('/user/loadUserById', async (userId, { rejectWithValue }) => {
   try {
     const response = await getUser(userId);
     return response.data;
-  } catch(err) {
+  } catch (err) {
     return rejectWithValue(err.response.data);
   }
 });
 
-export const registerUser = createAsyncThunk('/auth/registerUser', async(data, { rejectWithValue }) => {
+export const registerUser = createAsyncThunk('/auth/registerUser', async (data, { rejectWithValue }) => {
   try {
     const response = await register(data);
     return response.data
-  } catch(err) {
+  } catch (err) {
     return rejectWithValue(err.response.data);
   }
 });
 
-export const updateUser = createAsyncThunk('/user/updateUser', async({userId, data}, { rejectWithValue }) => {
+export const updateUser = createAsyncThunk('/user/updateUser', async ({ userId, userProfile }, { rejectWithValue }) => {
   try {
-    const response = await userUpdate(userId, data);
+    const response = await userUpdate(userId, userProfile);
     return response.data;
   } catch (err) {
     return rejectWithValue(err.response.data);
@@ -31,34 +31,34 @@ export const updateUser = createAsyncThunk('/user/updateUser', async({userId, da
 });
 
 
-export const login = createAsyncThunk('auth/login', async(data, { rejectwWithValue }) => {
+export const login = createAsyncThunk('auth/login', async (data, { rejectwWithValue }) => {
   try {
     const response = await userLogin(data);
-    return response.data; 
-  } catch(err) {
+    return response.data;
+  } catch (err) {
     return rejectWithValue(err.response.data);
   }
 });
 
 
-export const logout = createAsyncThunk('/auth/logout', async(param, { rejectWithValue }) => {
+export const logout = createAsyncThunk('/auth/logout', async (param, { rejectWithValue }) => {
   try {
     const response = await userLogout();
     return response.data;
-  } catch(err) {
+  } catch (err) {
     return rejectWithValue(err.response.data);
   }
 });
 
 
-export const session = createAsyncThunk('auth/session', async({ rejectWithValue }) => {
+export const session = createAsyncThunk('auth/session', async ({ rejectWithValue }) => {
   try {
     const response = await isLoggedIn();
     return response.data;
-  } catch(err) {
+  } catch (err) {
     return rejectWithValue(err.response.data);
   }
-})  
+})
 
 const initialState = {
   user: {},
@@ -113,41 +113,41 @@ const userSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(loadUserById.pending, (state, action) => {
-       state.loadingUser = true;
-       state.loadingUserError = false;
+        state.loadingUser = true;
+        state.loadingUserError = false;
       })
 
       .addCase(loadUserById.fulfilled, (state, action) => {
-       state.loadingUser = false;
-       state.loadingUserError = false;
-       state.loadingUserSuccess = true;
-       state.user = action.payload;
-       state.userId = action.payload.id;
+        state.loadingUser = false;
+        state.loadingUserError = false;
+        state.loadingUserSuccess = true;
+        state.user = action.payload;
+        state.userId = action.payload.id;
       })
 
       .addCase(loadUserById.rejected, (state, action) => {
-       state.loadingUserError = action.payload;
-       state.loadingUserSuccess = false;
-       state.user = {};
+        state.loadingUserError = action.payload;
+        state.loadingUserSuccess = false;
+        state.user = {};
       })
 
       .addCase(registerUser.pending, (state, action) => {
-       state.registeringUser = true;
-       state.registerUserError = false;
+        state.registeringUser = true;
+        state.registerUserError = false;
       })
 
       .addCase(registerUser.fulfilled, (state, action) => {
-       state.registerUserSuccess = true;
-       state.registerUserError = false;
-       state.registeringUser = false;
-       state.user = action.payload;
-       state.userId = action.payload.id;
+        state.registerUserSuccess = true;
+        state.registerUserError = false;
+        state.registeringUser = false;
+        state.user = action.payload;
+        state.userId = action.payload.id;
       })
 
       .addCase(registerUser.rejected, (state, action) => {
-       state.registeringUser = false;
-       state.registerUserError = action.payload;
-       state.user = {};
+        state.registeringUser = false;
+        state.registerUserError = action.payload;
+        state.user = {};
       })
 
       .addCase(updateUser.pending, (state, action) => {
@@ -193,14 +193,14 @@ const userSlice = createSlice({
         state.sessionError = false;
       })
 
-     .addCase(logout.fulfilled, (state, action) => {
-       state.logoutSuccess = true;
-       state.user = {};
-       state.cart = {};
-       state.cartItems = [];
-       state.session = {};
-       state.userId = null;
-     })
+      .addCase(logout.fulfilled, (state, action) => {
+        state.logoutSuccess = true;
+        state.user = {};
+        state.cart = {};
+        state.cartItems = [];
+        state.session = {};
+        state.userId = null;
+      })
 
       .addCase(session.fulfilled, (state, action) => {
         state.sessionSuccess = true;

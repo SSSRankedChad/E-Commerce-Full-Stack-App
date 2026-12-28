@@ -23,8 +23,8 @@ module.exports = (app) => {
   router.put('/api/users/:userId', async (req, res, next) => {
     try {
       const { userId } = req.params;
-      const data = req.body;
-      const response = await userServiceInstance.update({ id: userId, ...data });
+      const { userProfile } = req.body;
+      const response = await userServiceInstance.update({ id: userId, ...userProfile });
       res.status(200).send(response);
     } catch (err) {
       next(err);

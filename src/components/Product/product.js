@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import "./product.css";
-import Loader from '../../components/Loader/loader.js';
 import { useSelector, useDispatch } from 'react-redux';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import IconButton from '@mui/material/IconButton';
 import Button from '@mui/material/Button';
-import { selectUserId } from '../../store/User/userSlice.js';
-import { loadCart, updateCart, addCartItem, deleteCartItem } from '../../store/Cart/cartSlice.js';
+import { updateCart, addCartItem, deleteCartItem } from '../../store/Cart/cartSlice.js';
 import AddCircle from '@mui/icons-material/AddCircle';
 import RemoveCircle from '@mui/icons-material/RemoveCircle';
 
@@ -18,7 +16,6 @@ const Product = ({ product, page }) => {
   const [cartQuantity, setCartQuantity] = useState(0);
   const [quantity, setQuantity] = useState(0);
   const dispatch = useDispatch();
-  let navigate = useNavigate();
 
   const handleRemoveCart = () => {
     setCartQuantity(prev => {
@@ -48,19 +45,6 @@ const Product = ({ product, page }) => {
       setQuantity(cartQuantity);
     }
   }, [dispatch, cartItemId, quantity, cartQuantity]);
-
-  if (!product) {
-    return (
-      <div className="empty__product__container">
-        <h1 className="empty__product__header"> Under Construction </h1>
-        <p className="empty__product__message"> Redirecting..... </p>
-        {setTimeout(() => {
-          navigate("/")
-        }, 3000)}
-        <Loader />
-      </div>
-    );
-  }
 
   if (page == 'cart') {
     return (

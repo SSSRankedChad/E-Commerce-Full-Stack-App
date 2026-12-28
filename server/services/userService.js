@@ -6,18 +6,18 @@ const userModelInstance = new userModel();
 
 module.exports = class userService {
   async get(data) {
-   try {
-    const {id} = data;
+    try {
+      const { id } = data;
 
-    const user = await userModelInstance.findUserById(id);
+      const user = await userModelInstance.findUserById(id);
 
-     if(!user) {
-       createError('409', 'User not found!');
-     }
-    return user;
-   } catch(err) {
-     throw new Error(err);
-   }
+      if (!user) {
+        createError('409', 'User not found!');
+      }
+      return user;
+    } catch (err) {
+      throw new Error(err);
+    }
 
   }
 
@@ -26,13 +26,9 @@ module.exports = class userService {
     try {
 
       const user = await userModelInstance.updateUser(data);
-
-      if(!user) {
-        createError('409', 'User not found!');
-      }
-     return user;
-    } catch(err) {
+      return user;
+    } catch (err) {
       throw new Error(err);
     }
   }
- }
+}

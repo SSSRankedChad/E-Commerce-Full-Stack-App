@@ -10,9 +10,7 @@ import { Ring } from 'ldrs/react';
 import 'ldrs/react/Ring.css';
 
 
-const Products = ({ product }) => {
-  const [category, setCategory] = useState('');
-  const [sort, setSort] = useState('');
+const Products = () => {
   const arr = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   const products = useSelector(selectProducts);
   const productLoadSuccess = useSelector(selectProductLoadSuccess);
