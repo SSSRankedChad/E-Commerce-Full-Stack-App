@@ -1,8 +1,9 @@
 
 .Product__default__container {
-  display: grid;
-  margin-left: 500px;
-  padding-top: 100px;
+  border: 0.5px;
+  border-radius: 0.5rem;
+  border-color: black;
+  border-color:onHover: purple;
 }
 
 

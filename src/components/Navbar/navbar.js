@@ -8,17 +8,18 @@ import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import HistoryIcon from '@mui/icons-material/History';
 import AvatarCircle from '@mui/material/Avatar';
 import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
-import { selectUser, clearUserStatusUpdates, logout, selectLogoutSuccess } from '../../store/User/userSlice.js';
+import { selectUser, selectUserId, clearUserStatusUpdates, logout, selectLogoutSuccess } from '../../store/User/userSlice.js';
 
 const Navbar = () => {
 
  const user = useSelector(selectUser);
+ const userId = useSelector(selectUserId) || user.id;
  const logoutSuccess = useSelector(selectLogoutSuccess);
  const dispatch = useDispatch();
  const navigate = useNavigate();
 
  const handleClick = async () => {
-  await dispatch(logout());
+  dispatch(logout());
   navigate('/');
  }
 

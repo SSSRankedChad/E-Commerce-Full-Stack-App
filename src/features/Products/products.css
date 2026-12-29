@@ -1,0 +1,5 @@
+.Product__container, .Product__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(100, 1fr));
+  gap: 0.25rem;
+}
