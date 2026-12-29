@@ -3,7 +3,10 @@
   border: 0.5px;
   border-radius: 0.5rem;
   border-color: black;
-  border-color:onHover: purple;
+}
+
+.Product__default__container:onHover {
+  border-color: purple;
 }
 
 
