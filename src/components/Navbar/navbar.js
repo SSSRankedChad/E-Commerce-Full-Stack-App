@@ -32,7 +32,7 @@ const Navbar = () => {
 
 
 
- if (!user) {
+ if (!userId) {
   return (
    <div className='navbar'>
     <div className="userButton">
