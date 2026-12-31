@@ -1,5 +1,5 @@
-ul, .Products__list {
+ul {
   display: grid;
-  grid-template-columns: repeat(3, minmax(100, 1fr));
+  grid-template-columns: repeat(2, minmax(100, 1fr));
   gap: 0.25rem;
 }
