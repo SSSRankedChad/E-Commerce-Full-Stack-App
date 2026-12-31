@@ -8,7 +8,7 @@ import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
 import { Ring } from 'ldrs/react';
 import 'ldrs/react/Ring.css';
-import "./products.css"
+import "./products.css";
 
 
 const Products = () => {
